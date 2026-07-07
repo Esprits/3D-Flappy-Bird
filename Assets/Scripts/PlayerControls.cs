@@ -3,9 +3,13 @@ using UnityEngine.InputSystem;
 
 public class PlayerControls : MonoBehaviour
 {
-    public float jumpHeight;
+    public float moveSpeed;
+    public float rotationSpeed;
     public float fallRotation;
+    public float jumpHeight;
 
+    [Header("References")]
+    public Transform orientation;
     Rigidbody rb;
 
     void Start()
@@ -15,7 +19,7 @@ public class PlayerControls : MonoBehaviour
 
     void FixedUpdate()
     {
-
+        MovePlayer();
     }
 
     void OnJump(InputValue input)
@@ -24,6 +28,14 @@ public class PlayerControls : MonoBehaviour
         {
             Jump();
         }
+    }
+
+    void MovePlayer()
+    {
+        Vector3 moveDirection = orientation.forward;
+        rb.AddForce(moveDirection.normalized * moveSpeed, ForceMode.Force);
+
+        transform.forward = Vector3.Slerp(transform.forward, moveDirection.normalized, Time.fixedDeltaTime * rotationSpeed);
     }
 
     void Jump()
